@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Window from '../components/Window'
+import Walker from '../components/Walker'
+import { BadgeRow } from '../components/Badge'
+import { useInView } from '../components/hooks'
 
 const typedLines = [
   'Hello, World!',
@@ -40,8 +43,31 @@ const skills = [
   { lbl: 'Python / OpenCV', pct: 85 },
   { lbl: 'React / TS', pct: 80 },
   { lbl: 'SQL / Postgres', pct: 75 },
-  { lbl: 'LTSpice / MATLAB', pct: 70, gold: true },
+  { lbl: 'LTspice / MATLAB', pct: 70, gold: true },
 ]
+
+const toolchain = [
+  ['LANGUAGES', ['C', 'Python', 'VHDL', 'TypeScript', 'JavaScript', 'SQL', 'MIPS Assembly']],
+  ['EMBEDDED', ['STM32', 'Renesas', 'ESP32', 'Raspberry Pi', 'Kria KV260', 'I2C', 'SPI', 'UART', 'MIPI']],
+  ['TOOLS', ['Git', 'Vivado', 'KiCad', 'OpenROAD', 'Oscilloscope', 'Multimeter', 'Linux', 'PYNQ', 'OpenCV', 'LTspice', 'MATLAB']],
+]
+
+function SkillBars() {
+  const [ref, seen] = useInView(0.3)
+  return (
+    <div className={`skill-list${seen ? ' run' : ''}`} ref={ref}>
+      {skills.map((s, i) => (
+        <div className="skill-row" key={s.lbl}>
+          <span className="lbl">{s.lbl}</span>
+          <div className={`meter${s.gold ? ' gold' : ''}`}>
+            <div className="fill" style={{ width: `${s.pct}%`, animationDelay: `${i * 90}ms` }}></div>
+          </div>
+          <span className="pct">{s.pct}%</span>
+        </div>
+      ))}
+    </div>
+  )
+}
 
 export default function Home() {
   const lines = useTyped(typedLines)
@@ -57,8 +83,9 @@ export default function Home() {
             ))}
             <h1 className="hero-name">KONGMONY BUN</h1>
             <span className="term-line" style={{ color: 'var(--ink-dim)' }}>
-              I design digital systems from the gate level up — processors in
-              VHDL, camera-driven IoT rigs, and the firmware in between.
+              I build digital systems from the gate level up: noise cancelling
+              and processors on FPGAs, STM32 drivers, and the firmware
+              in between.
             </span>
             <span className="term-line"><span className="prompt">&gt; </span><span className="cursor" aria-hidden="true"></span></span>
             <div className="hero-actions">
@@ -67,10 +94,7 @@ export default function Home() {
             </div>
           </Window>
           <div className="hero-right">
-            <div className="walk-stage">
-              <div className="walker" role="img"
-                aria-label="Pixel-art engineer walking back and forth"></div>
-            </div>
+            <Walker />
           </div>
         </div>
       </div>
@@ -84,44 +108,33 @@ export default function Home() {
           <Window title="ABOUT ME">
             <div style={{ display: 'flex', gap: 20, alignItems: 'flex-start', flexWrap: 'wrap' }}>
               <img className="pixel" src="/assets/avatar.png" alt="Pixel-art Kongmony in a red coat"
-                style={{ width: 78, flex: 'none' }} />
+                style={{ width: 76, flex: 'none' }} />
               <div style={{ flex: '1 1 240px' }}>
                 <p style={{ marginBottom: 12 }}>
-                  Third-year Computer Engineering student at UNSW (Distinction WAM,
-                  graduating Dec 2027). Currently an engineering intern building a
-                  distributed IoT system that reads cattle biometrics off ESP32-CAMs
-                  in the field — no cloud, no excuses.
+                  Computer Engineering student at UNSW (Distinction WAM, graduating
+                  Dec 2027), working as an undergraduate embedded software engineer
+                  at Ness Corporation on a touchscreen home automation and alarm panel.
                 </p>
                 <p>
-                  I also tutor C and software engineering at UNSW College, and I was
-                  nominated by the Computer Engineering Director of Studies to represent
-                  UNSW Engineering in accreditation interviews.
+                  I also teach C, JavaScript and TypeScript at UNSW College. Before
+                  Ness I built an ESP32-CAM and Raspberry Pi network that monitors
+                  cattle on a 2,800 km² station.
                 </p>
               </div>
             </div>
-            <div className="badge-row" style={{ marginTop: 18 }}>
-              <img src="/assets/badge_embedded.png" alt="Embedded" />
-              <img src="/assets/badge_fpga.png" alt="FPGA" />
-              <img src="/assets/badge_pcb.png" alt="PCB" />
-              <img src="/assets/badge_c.png" alt="C" />
-              <img src="/assets/badge_systems.png" alt="Systems" />
-            </div>
+            <BadgeRow labels={['EMBEDDED', 'FPGA', 'PCB', 'C', 'SYSTEMS']} />
           </Window>
           <Window title="SKILLS.CFG">
-            <div className="skill-list">
-              {skills.map(s => (
-                <div className="skill-row" key={s.lbl}>
-                  <span className="lbl">{s.lbl}</span>
-                  <div className={`bar${s.gold ? ' gold' : ''}`}>
-                    <div className="fill" style={{ width: `${s.pct}%` }}></div>
-                  </div>
-                  <span className="pct">{s.pct}%</span>
-                </div>
+            <SkillBars />
+          </Window>
+          <Window title="TOOLCHAIN.CFG" className="wide">
+            <dl className="tools">
+              {toolchain.map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd>{v.map(x => <span key={x}>{x}</span>)}</dd></div>
               ))}
-            </div>
+            </dl>
           </Window>
         </div>
-
       </div>
     </>
   )
