@@ -51,20 +51,6 @@ const projects = [
     ],
   },
   {
-    title: 'LIVESTOCK IOT MONITOR',
-    stack: 'ESP32-CAM · Raspberry Pi 5 · SQLite',
-    tags: ['EMBEDDED', 'SOFTWARE'],
-    media: ['board_rpi5', 'board_esp32cam'],
-    wide: true,
-    badges: ['EMBEDDED', 'IOT', 'MCU'],
-    repoNote: 'Source is in a private repo.',
-    points: [
-      'Distributed IoT system (HVSTN internship project) automating cattle biometric analysis in the field.',
-      'Custom object-recognition pipeline measuring phenotypic traits such as nose pigmentation, horn growth direction and length.',
-      'Logs traits to SQLite so data stays intact in a fully offline environment.',
-    ],
-  },
-  {
     title: 'MULTI-CYCLE PROCESSOR',
     stack: 'VHDL · FPGA · Vivado',
     tags: ['FPGA'],
