@@ -223,9 +223,6 @@ h3 { font-size: 12px; }
 .walker.idle .walk-sprite { visibility: hidden; }
 .walker.idle .idle-sprite { display: block; }
 @keyframes breathe { 50% { transform: scaleY(0.985); } }
-.prop { position: absolute; bottom: 0; width: auto; opacity: 0.8; }
-.prop.plant { height: 92px; left: 4px; }
-.prop.solder { height: 92px; right: 4px; }
 
 /* ---------- badges (asset images) ---------- */
 .badge-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -369,6 +366,7 @@ footer .socials a:hover img { filter: brightness(1.3); transform: translateY(-3p
   box-shadow: inset 2px 2px 0 rgba(255,255,255,0.3), 0 4px 0 rgba(0,0,0,0.45);
   padding: 10px 14px;
   transition: filter 130ms ease, transform 100ms ease; }
+.repo-note { display: block; margin-top: 18px; font-family: var(--font-term); font-size: 18px; color: var(--ink-dim); }
 .repo-link:hover { filter: brightness(1.12); transform: translateY(-2px); }
 .repo-link:active { transform: translateY(2px); }
 .repo-link img { width: 22px; height: auto; }
@@ -479,3 +477,4 @@ main:focus { outline: none; }
   .grade-row { font-size: 16px; }
 }
 
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

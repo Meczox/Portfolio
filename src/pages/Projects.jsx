@@ -9,6 +9,7 @@ const projects = [
     title: 'PLANC NOISE CANCELLING',
     stack: 'VHDL · Python · Kria KV260',
     tags: ['FPGA'],
+    repo: 'https://github.com/ImundyyI/PLANC',
     scope: true,
     media: ['chip_fpga'],
     wide: true,
@@ -24,20 +25,23 @@ const projects = [
     title: 'NFC KEYLESS ENTRY',
     stack: 'C · STM32F303RE · KiCad',
     tags: ['EMBEDDED'],
-    media: ['board_nucleo', 'chip_mcu'],
+    repo: 'https://github.com/Meczox/RFID_NFC_Keyless_Entry_System',
+    media: ['board_nucleo', 'board_custom_pcb'],
     badges: ['STM32', 'C', 'EMBEDDED', 'PCB'],
-    stats: [['10 / 10', 'consecutive scans'], ['9 / 10', 'tailgaters blocked']],
+    repoNote: 'Firmware only. PCB files are not on GitHub yet.',
+    stats: [['10 / 10', 'consecutive scans'], ['9 / 10', 'tailgaters blocked'], ['CUSTOM PCB', '2 layers, in KiCad']],
     points: [
       'Wrote PN532 (I2C), LCD and keypad drivers from datasheets on the STM32 HAL, without third-party device libraries.',
       'Blocked tailgating with a dual-LDR direction-tracking state machine and the ADC analog watchdog.',
       'Led a team of 3 to a bare-metal, role-based access system in 4 weeks.',
-      'Designed a KiCad schematic for a custom PCB to replace the Nucleo.',
+      'Custom KiCad PCB that replaces the Nucleo with an on-board STM32F303RE, USB-C power, 3.3 V regulation and USB-to-serial.',
     ],
   },
   {
     title: 'VECTOR PROCESSOR',
     stack: 'VHDL · Basys3 · Artix-7',
     tags: ['FPGA'],
+    repo: 'https://github.com/ImundyyI/COMP3211Assignment',
     media: ['chip_fpga', 'chip_memory'],
     badges: ['FPGA', 'VHDL', 'SYSTEMS'],
     stats: [['66×', 'peak speedup vs CPU only'], ['103 MHz', 'on Artix-7']],
@@ -53,6 +57,7 @@ const projects = [
     media: ['board_rpi5', 'board_esp32cam'],
     wide: true,
     badges: ['EMBEDDED', 'IOT', 'MCU'],
+    repoNote: 'Source is in a private repo.',
     points: [
       'Distributed IoT system (HVSTN internship project) automating cattle biometric analysis in the field.',
       'Custom object-recognition pipeline measuring phenotypic traits such as nose pigmentation, horn growth direction and length.',
@@ -139,9 +144,10 @@ export default function Projects() {
               {p.repo && (
                 <a className="repo-link" href={p.repo} target="_blank" rel="noreferrer">
                   <img src="/assets/icon_github.png" alt="" />
-                  VIEW SOURCE
+                  VIEW SOURCE<span className="sr-only"> for {p.title}</span>
                 </a>
               )}
+              {p.repoNote && <span className="repo-note">{p.repoNote}</span>}
             </div>
           </Window>
         ))}

@@ -55,9 +55,7 @@ export default function Walker() {
 
   return (
     <div className="walk-stage" ref={stage} role="img"
-      aria-label="Pixel-art Kongmony in a red coat pacing around a workbench">
-      <img className="prop plant" src="/assets/misc_plant.png" alt="" />
-      <img className="prop solder" src="/assets/misc_solder.png" alt="" />
+      aria-label="Pixel-art Kongmony in a red coat walking back and forth">
       <div className="walker idle" ref={mover}>
         <div className="walk-sprite"></div>
         <img className="idle-sprite" src="/assets/avatar.png" alt="" />
