@@ -1,5 +1,5 @@
 import { NavLink, Link } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const links = [
   { to: '/', label: 'HOME' },
@@ -10,22 +10,28 @@ const links = [
 
 export default function NavBar() {
   const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Main">
       <div className="bar">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
-          <img src="/assets/chip_fpga.png" alt="" aria-hidden="true" />
+          <img src="/assets/favicon.png" alt="" aria-hidden="true" />
           KBUN.SYS
         </Link>
         <button
           className="nav-toggle"
           aria-expanded={open}
-          aria-label="Toggle navigation menu"
+          aria-controls="nav-links"
           onClick={() => setOpen(o => !o)}
         >
           {open ? '[x] CLOSE' : '[≡] MENU'}
         </button>
-        <div className={`nav-links${open ? ' open' : ''}`}>
+        <div id="nav-links" className={`nav-links${open ? ' open' : ''}`}>
           {links.map(l => (
             <NavLink
               key={l.to}

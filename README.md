@@ -1,7 +1,7 @@
 # KBUN.SYS — Kongmony Bun's Portfolio
 
 Retro pixel-art portfolio. React + Vite, multi-page via React Router.
-All pixel sprites were cropped from `many_assets.png` into `public/assets/`.
+Pixel sprites live in `public/assets/`. Badges and window buttons are drawn in CSS.
 
 ## Run locally
 
@@ -20,7 +20,11 @@ Open http://localhost:5173
 
 ## Things you may want to edit
 
-- GitHub URL: placeholder `https://github.com/` in `src/components/Footer.jsx` and `src/pages/Contact.jsx`
-- Skill percentages: `src/pages/Home.jsx` (`skills` array)
-- Projects: `src/pages/Projects.jsx` (`projects` array)
+- Skill percentages and toolchain list: `src/pages/Home.jsx` (`skills`, `toolchain`)
+- Projects and filter tags: `src/pages/Projects.jsx` (`projects`)
+- Jobs and course marks: `src/pages/Experience.jsx` (`jobs`, `courses`)
+- Contact details and status: `src/pages/Contact.jsx`, `src/components/Footer.jsx`
+- Badge colours: `src/components/Badge.jsx`
+- Walking character speed and pauses: constants at the top of `src/components/Walker.jsx`
 - Colors/fonts: `src/styles.css` (`:root` variables at the top)
+- Link preview image: `public/assets/og.png`
